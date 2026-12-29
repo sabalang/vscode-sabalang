@@ -1,0 +1,30 @@
+# 📌 VS Code extension CI
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # 💡 拡張のテストとVSIX作成を確認する
+      - name: Test extension
+        run: npm test
+      - name: Build VSIX
+        run: |
+          python scripts/package_vscode.py
+          ls -l dist/*.vsix
