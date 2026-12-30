@@ -47,7 +47,8 @@ jobs:
       # 📦 VSIXを作り、チェックサムを添える
       - name: Build VSIX
         run: |
-          python scripts/package_vscode.py
+          mkdir -p dist
+          npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-$(node -p "require('./package.json').version").vsix"
           cd dist && sha256sum *.vsix > SHA256SUMS && cat SHA256SUMS
 
       # 💡 成果物の中身が欠けていたら公開前に止める

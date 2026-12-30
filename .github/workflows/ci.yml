@@ -18,13 +18,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
       # 💡 拡張のテストとVSIX作成を確認する
       - name: Test extension
         run: npm test
       - name: Build VSIX
         run: |
-          python scripts/package_vscode.py
+          mkdir -p dist
+          npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-$(node -p "require('./package.json').version").vsix"
           ls -l dist/*.vsix
