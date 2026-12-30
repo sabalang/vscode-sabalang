@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- マーケットプレイス公開をPAT方式からGitHub Actions Trusted
+  Publishing（OIDC）方式へ切り替えた（PAT・Secrets不要、
+  Marketplace側のポリシー登録が前提）
+
 - READMEのVSIX導入コマンドを現行版のファイル名へ修正した
 - タグpushでVSIXとSHA256SUMSをGitHub Releaseへ添付する
   リリースワークフローを追加した
