@@ -17,7 +17,10 @@ to Discord and never reads or shows secrets such as the token.
 Install SabaLang first so that `saba --version` works (see
 [Getting started](https://github.com/sabalang/sabalang/blob/main/GETTING_STARTED.md)).
 The extension is not on the VS Code Marketplace yet; build a VSIX
-from the repository and install it:
+from the repository and install it. Marketplace publishing uses
+GitHub Actions Trusted Publishing (OIDC) via the
+`publish-vscode.yml` workflow, so no personal access token is
+needed once the policy is registered on the Marketplace side:
 
 ```bash
 python3 scripts/package_vscode.py

@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: publish-vscode
@@ -28,10 +29,7 @@ jobs:
           npm test
           python scripts/package_vscode.py
           ls -l dist/*.vsix
-      # 🔐 PATはGitHub SecretsのVSCE_PATだけを参照し、値は書かない
+      # 🔐 Trusted Publishing（OIDC）で公開する。PAT・Secretsは不要で、
+      # Marketplace側にこのリポジトリとワークフローのポリシー登録が前提
       - name: Publish to Marketplace
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: |
-          test -n "$VSCE_PAT" || { echo "VSCE_PAT secret is not set"; exit 1; }
-          npx --yes @vscode/vsce publish --packagePath dist/*.vsix
+        run: npx --yes @vscode/vsce@^4 publish --oidc --packagePath dist/*.vsix

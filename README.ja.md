@@ -16,7 +16,10 @@ python3 scripts/package_vscode.py
 先にSabaLang本体を導入し、`saba --version` が実行できる状態に
 してください。この拡張は現時点ではVS Codeマーケットプレイスへ
 公開していないため、VSIXから導入します。作成済みVSIXはこの
-リポジトリのGitHub Releaseにも添付します。
+リポジトリのGitHub Releaseにも添付します。マーケットプレイスへの
+公開はGitHub ActionsのTrusted Publishing（OIDC）で行い、
+`publish-vscode.yml` ワークフローを手動実行します。PATは不要で、
+Marketplace側へのポリシー登録が前提です。
 
 ```bash
 python3 scripts/package_vscode.py
