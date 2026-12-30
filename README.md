@@ -26,9 +26,9 @@ with built-in safety mechanisms.
 
 ## Install
 
-Install this extension from the Visual Studio Code Marketplace:
-search for "SabaLang" in the Extensions view, or open the
-[Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.sabalang).
+This extension is not on the Visual Studio Code Marketplace yet.
+Install it from a VSIX file instead (see
+[Installing from a VSIX file](#installing-from-a-vsix-file) below).
 
 Completion, hover, diagnostics, and formatting use the language
 server built into SabaLang. Install SabaLang first so that
@@ -124,7 +124,8 @@ Discord Bot専用言語 [SabaLang](https://sabalang.vercel.app)
 
 ### 導入
 
-VS Codeマーケットプレイスで「SabaLang」を検索して導入してください。
+この拡張はまだVS Codeマーケットプレイスへ公開していないため、
+下記のVSIXから導入してください。
 言語サーバーを使うため、先にSabaLang本体を導入し、
 `saba --version` が実行できる状態にしてください。手順は
 [はじめに](https://github.com/sabalang/sabalang/blob/main/GETTING_STARTED.ja.md)

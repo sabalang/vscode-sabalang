@@ -6,7 +6,8 @@ SabaLang（本体: https://github.com/sabalang/sabalang）のVS Code拡張です
 
 ## 📦 導入
 
-VS Codeマーケットプレイスで「SabaLang」を検索して導入してください。
+この拡張はまだVS Codeマーケットプレイスへ公開していないため、
+下記のVSIXから導入してください。
 
 補完・ホバー・診断・整形は、SabaLang本体の言語サーバー
 （`saba lsp`）をローカルで起動して使います。Discordへは接続せず、
