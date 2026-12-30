@@ -68,7 +68,8 @@ Prebuilt VSIX files are attached to this repository's
 You can also build one from the repository:
 
 ```bash
-python3 scripts/package_vscode.py
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 code --install-extension dist/sabalang-vscode-0.3.0.vsix
 ```
 
@@ -79,10 +80,14 @@ The file name contains the extension version; if it differs, use the
 
 ```bash
 npm test
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 ```
 
-There are no dependencies. The VSIX is built by
-`scripts/package_vscode.py` using only the Python standard library.
+There are no runtime dependencies. Release VSIX files are built
+with the official `vsce package` (same as CI);
+`scripts/package_vscode.py` remains as an offline fallback using
+only the Python standard library.
 Marketplace publishing uses GitHub Actions Trusted Publishing
 (OIDC) via the `publish-vscode.yml` workflow, so no personal access
 token is stored.

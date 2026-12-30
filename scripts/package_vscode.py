@@ -1,5 +1,5 @@
 # 📌 VS Code拡張のVSIX作成
-"""依存なしで `editors/vscode` をVSIXへまとめる。
+"""依存なしでこの拡張をVSIXへまとめる（オフライン用の予備経路）。
 
 マーケットプレイス公開は行わない。作ったVSIXは
 `code --install-extension <ファイル>` で導入できる。

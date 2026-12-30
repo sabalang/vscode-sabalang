@@ -21,7 +21,8 @@ SabaLang（本体: https://github.com/sabalang/sabalang）のVS Code拡張です
 にも添付します。自分で作る場合は次のとおりです。
 
 ```bash
-python3 scripts/package_vscode.py
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 code --install-extension dist/sabalang-vscode-0.3.0.vsix
 ```
 
@@ -37,5 +38,9 @@ PATは不要で、Marketplace側へのポリシー登録が前提です。
 
 ```bash
 npm test
-python3 scripts/package_vscode.py
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 ```
+
+VSIXはCIと同じ公式 `vsce package` で作ります。
+`scripts/package_vscode.py` はオフライン用の予備経路です。
