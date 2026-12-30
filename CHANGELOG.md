@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- マーケットプレイス向けメタデータを改善した（英語の説明文、
+  Q&Aリンク、README冒頭の英語説明と導入案内、ローカル言語
+  サーバーのみでDiscord接続・秘密値の読み取りをしない旨の明記）
 - マーケットプレイス公開をPAT方式からGitHub Actions Trusted
   Publishing（OIDC）方式へ切り替えた（PAT・Secrets不要、
   Marketplace側のポリシー登録が前提）

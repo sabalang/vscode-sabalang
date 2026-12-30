@@ -74,7 +74,7 @@
       }
     ]
   },
-  "description": "Discordbot専用言語 SabaLang（.saba）のハイライト・スニペット・補完・診断・整形",
+  "description": "Syntax highlighting, snippets, completion, diagnostics, and formatting for SabaLang (.saba), a beginner-friendly language for Discord bots",
   "displayName": "SabaLang",
   "engines": {
     "vscode": "^1.85.0"
@@ -96,6 +96,7 @@
   "name": "sabalang",
   "preview": false,
   "publisher": "i-mabu",
+  "qna": "https://github.com/sabalang/vscode-sabalang/issues",
   "repository": {
     "type": "git",
     "url": "https://github.com/sabalang/vscode-sabalang.git"
