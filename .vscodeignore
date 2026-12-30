@@ -1,4 +1,11 @@
 # 📌 VSIXへ入れないもの
-.vscode/**
+.github/**
+scripts/**
+dist/**
 test/**
+.vscode/**
 **/*.map
+*.vsix
+.editorconfig
+.gitignore
+release-notes.md

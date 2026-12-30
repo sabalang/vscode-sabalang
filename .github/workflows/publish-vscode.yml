@@ -21,13 +21,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
       - name: Test extension and build VSIX
         run: |
           npm test
-          python scripts/package_vscode.py
+          mkdir -p dist
+          npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-$(node -p "require('./package.json').version").vsix"
           ls -l dist/*.vsix
       # 🔐 Trusted Publishing（OIDC）で公開する。PAT・Secretsは不要で、
       # Marketplace側にこのリポジトリとワークフローのポリシー登録が前提
