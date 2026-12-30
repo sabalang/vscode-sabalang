@@ -1,0 +1,114 @@
+# 📌 タグpushでテスト→VSIX→SHA256SUMS→GitHub Releaseを作成する
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# 💡 同じタグのリリースを同時に二重実行しない
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # 💡 タグとpackage.jsonの版が食い違ったら止める
+      - name: Check version matches tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import json, os
+          version = json.load(open("package.json"))["version"]
+          tag = os.environ["TAG"]
+          assert tag == f"v{version}", f"tag {tag} != package version {version}"
+          print(f"version ok: {tag}")
+          PY
+
+      - name: Test extension
+        run: npm test
+
+      # 📦 VSIXを作り、チェックサムを添える
+      - name: Build VSIX
+        run: |
+          python scripts/package_vscode.py
+          cd dist && sha256sum *.vsix > SHA256SUMS && cat SHA256SUMS
+
+      # 💡 成果物の中身が欠けていたら公開前に止める
+      - name: Verify artifacts
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          vsixes = glob.glob("dist/*.vsix")
+          assert len(vsixes) == 1, vsixes
+          names = zipfile.ZipFile(vsixes[0]).namelist()
+          for needed in ("extension.vsixmanifest",
+                         "extension/package.json",
+                         "extension/src/extension.js"):
+              assert needed in names, needed
+          print("artifacts ok:", vsixes[0])
+          PY
+
+      # 📝 本文はMisskey形式（Note / General / Verification / Assets）
+      - name: Generate release notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, re
+          tag = os.environ["TAG"]
+          version = tag.lstrip("v")
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## \[?v?{re.escape(version)}\]?\b.*?(?=^## |\Z)",
+              text, re.M | re.S)
+          section = match.group(0).strip() if match else ""
+          assert section, f"CHANGELOG.md に {tag} の節がありません"
+          body = re.sub(r"^## .*\n", "", section, count=1).strip()
+          notes = (
+              "### Note\n\n"
+              "- Enhance: VS Code拡張のリリースです。先にSabaLang本体を"
+              "導入し、`saba --version` が実行できる状態にしてください\n"
+              "- Enhance: VS Codeマーケットプレイスへは公開していません。"
+              "VSIXをダウンロードして導入してください\n\n"
+              "### General\n\n" + body + "\n\n"
+              "### Verification\n\n"
+              "- Enhance: リリース作成時に拡張テストとVSIX作成、"
+              "中身とSHA256SUMSの検証を実行しています\n\n"
+              "### Assets\n\n"
+              "- VS Code拡張VSIX（`sabalang-vscode-" + version + ".vsix`）\n"
+              "- `SHA256SUMS`\n")
+          pathlib.Path("release-notes.md").write_text(notes, encoding="utf-8")
+          PY
+          cat release-notes.md
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        # 💡 途中失敗後の再実行でも通るよう、既存リリースへは上書き添付する
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.vsix dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --title "$TAG" \
+              --notes-file release-notes.md
+          else
+            gh release create "$TAG" dist/*.vsix dist/SHA256SUMS \
+              --title "$TAG" --notes-file release-notes.md
+          fi

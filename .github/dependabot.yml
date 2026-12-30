@@ -1,0 +1,7 @@
+# 📌 依存関係の更新を週次で確認する
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

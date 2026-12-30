@@ -21,8 +21,12 @@ from the repository and install it:
 
 ```bash
 python3 scripts/package_vscode.py
-code --install-extension dist/sabalang-vscode-0.1.0.vsix
+code --install-extension dist/sabalang-vscode-0.3.0.vsix
 ```
+
+The file name contains the extension version; if it differs, use the
+`.vsix` file actually created under `dist/`. Prebuilt VSIX files are
+also attached to this repository's GitHub Releases when available.
 
 Settings: `sabalang.enableLanguageServer` (default `true`;
 highlighting and snippets work even when disabled),
@@ -60,8 +64,12 @@ Japanese text below is the reference.
 
 ```bash
 python3 scripts/package_vscode.py
-code --install-extension dist/sabalang-vscode-0.1.0.vsix
+code --install-extension dist/sabalang-vscode-0.3.0.vsix
 ```
+
+ファイル名には拡張の版が入ります。違う場合は `dist/` に実際に
+作られた `.vsix` を指定してください。作成済みVSIXは、この
+リポジトリのGitHub Releaseにも添付します。
 
 VS Codeの画面から入れる場合は、拡張機能ビューの「…」→
 「VSIX からインストール…」で、作った `.vsix` を選んでください。

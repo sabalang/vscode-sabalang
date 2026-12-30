@@ -1,5 +1,11 @@
 # 📝 更新履歴
 
+## [Unreleased]
+
+- READMEのVSIX導入コマンドを現行版のファイル名へ修正した
+- タグpushでVSIXとSHA256SUMSをGitHub Releaseへ添付する
+  リリースワークフローを追加した
+
 ## 0.3.0
 
 - 音声操作（join_voice・leave_voice・play・speak・
