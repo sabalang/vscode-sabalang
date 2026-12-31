@@ -2,7 +2,7 @@
 // 💡 依存パッケージなしで、`saba lsp` とJSON-RPCで話す
 "use strict";
 
-const { spawn } = require("node:child_process");
+const { execFile, spawn } = require("node:child_process");
 const vscode = require("vscode");
 
 // 📌 言語サーバーとの接続
@@ -19,6 +19,13 @@ class LanguageClient {
 
   // 📌 起動する
   start() {
+    // 🔐 制限付きモードではローカルプロセスを起動しない
+    if (!vscode.workspace.isTrusted) {
+      this.output.appendLine(
+        "制限付きモードのため言語サーバーを起動しません。" +
+        "ハイライトとスニペットだけ使えます。");
+      return;
+    }
     const config = vscode.workspace.getConfiguration("sabalang");
     if (!config.get("enableLanguageServer", true)) {
       this.output.appendLine(
@@ -27,9 +34,12 @@ class LanguageClient {
     }
     const command = config.get("serverCommand", "saba");
     const args = config.get("serverArgs", ["lsp"]);
+    // 🔐 シェルを経由せず、引数配列のまま起動する
+    // 💡 Windowsでは .cmd/.bat のシムではなく実行ファイルの
+    // パス（.exe）を sabalang.serverCommand へ指定する
     this.process = spawn(command, args, {
       cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
-      shell: process.platform === "win32",
+      shell: false,
     });
     this.process.stdout.on("data", (chunk) => this.onData(chunk));
     this.process.stderr.on("data", (chunk) => {
@@ -218,6 +228,10 @@ function activate(context) {
   client.start();
 
   context.subscriptions.push(
+    // 🔐 信頼が付与されたら言語サーバーを起動する
+    vscode.workspace.onDidGrantWorkspaceTrust(() => {
+      client.start();
+    }),
     vscode.workspace.onDidOpenTextDocument((document) => {
       client.open(document);
     }),
@@ -249,11 +263,39 @@ function activate(context) {
             ".saba ファイルを開いてから実行してください。");
           return;
         }
+        // 🔐 制限付きモードではローカルプロセスを起動しない
+        if (!vscode.workspace.isTrusted) {
+          vscode.window.showWarningMessage(
+            "制限付きモードでは検査を実行できません。" +
+            "ワークスペースを信頼してから実行してください。");
+          return;
+        }
         await editor.document.save();
-        const terminal = vscode.window.createTerminal("SabaLang check");
-        terminal.show();
-        terminal.sendText(
-          `saba check "${editor.document.uri.fsPath}"`);
+        // 🔐 シェル文字列ではなく引数配列で検査を実行する
+        const config = vscode.workspace.getConfiguration("sabalang");
+        const command = config.get("serverCommand", "saba");
+        const filePath = editor.document.uri.fsPath;
+        output.appendLine(`検査を実行します: ${filePath}`);
+        execFile(command, ["check", filePath], {
+          cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
+          shell: false,
+        }, (error, stdout, stderr) => {
+          if (stdout) {
+            output.append(stdout);
+          }
+          if (stderr) {
+            output.append(stderr);
+          }
+          output.show(true);
+          if (error) {
+            vscode.window.showWarningMessage(
+              "検査で問題が見つかりました。" +
+              "出力パネルの SabaLang を確認してください。");
+          } else {
+            vscode.window.showInformationMessage(
+              "検査が完了しました。問題はありません。");
+          }
+        });
       }),
     vscode.languages.registerCompletionItemProvider(
       { language: "sabalang" },

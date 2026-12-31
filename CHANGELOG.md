@@ -8,6 +8,19 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-31
+
+### 変更
+
+- 言語サーバーの起動コマンドと引数の設定をmachineスコープにし、
+  ワークスペース設定では変更できないようにした
+- 制限付きモード（ワークスペース未信頼）では言語サーバーを
+  起動しないようにし、信頼付与後に起動するようにした
+- 言語サーバーと検査コマンドの起動をシェル経由から引数配列方式へ
+  変えた。Windowsでは実行ファイル（`.exe`）のパス指定が必要
+- READMEの導入案内をマーケットプレイス検索導入へ合わせ、
+  説明文とキーワードを見直した
+
 ## [0.3.1] - 2026-12-31
 
 - docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
@@ -28,12 +41,8 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 ## 0.3.0
 
-- 音声操作（join_voice・leave_voice・play・speak・
-  pause_playback・resume_playback・stop_playback・
-  start_recording・stop_recording）と音声系組み込み
-  （tts_speakers・transcribe_file・delete_recording）、
-  音声イベント（playback_end・recording_end・transcription）の
-  ハイライトを追随させた
+- 音声操作と音声系組み込み、音声イベントのハイライトを
+  追随させた
 - 言語サーバーはSabaLang本体v0.37.0の `saba lsp` を使う
 
 ## 0.2.0

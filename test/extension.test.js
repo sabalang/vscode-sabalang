@@ -50,4 +50,27 @@ for (const needle of [
 assert.ok(pkg.contributes.configuration.properties[
   "sabalang.serverCommand"]);
 
+// 🔐 起動コマンド設定はワークスペースから変更できないこと
+for (const key of ["sabalang.serverCommand", "sabalang.serverArgs"]) {
+  assert.strictEqual(
+    pkg.contributes.configuration.properties[key].scope, "machine", key);
+}
+assert.strictEqual(
+  pkg.capabilities.untrustedWorkspaces.supported, "limited");
+for (const key of [
+  "sabalang.enableLanguageServer",
+  "sabalang.serverCommand",
+  "sabalang.serverArgs",
+]) {
+  assert.ok(pkg.capabilities.untrustedWorkspaces
+    .restrictedConfigurations.includes(key), key);
+}
+
+// 🔐 シェル経由の起動やターミナル文字列送信に戻っていないこと
+assert.ok(!source.includes("sendText"));
+assert.ok(!source.includes("shell: process.platform"));
+assert.ok(source.includes("shell: false"));
+assert.ok(source.includes("execFile"));
+assert.ok(source.includes("vscode.workspace.isTrusted"));
+
 console.log("vscode extension tests passed");

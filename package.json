@@ -2,6 +2,21 @@
   "activationEvents": [
     "onLanguage:sabalang"
   ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Syntax highlighting and snippets work in restricted mode. The local language server is not started until the workspace is trusted.",
+      "restrictedConfigurations": [
+        "sabalang.enableLanguageServer",
+        "sabalang.serverCommand",
+        "sabalang.serverArgs"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "The language server runs as a local process, so virtual workspaces are not supported."
+    }
+  },
   "bugs": {
     "url": "https://github.com/sabalang/vscode-sabalang/issues"
   },
@@ -15,34 +30,36 @@
     "commands": [
       {
         "command": "sabalang.restartLanguageServer",
-        "title": "SabaLang: 言語サーバーを再起動"
+        "title": "SabaLang: Restart Language Server"
       },
       {
         "command": "sabalang.checkCurrentFile",
-        "title": "SabaLang: 現在のファイルを検査（saba check）"
+        "title": "SabaLang: Check Current File"
       }
     ],
     "configuration": {
       "properties": {
         "sabalang.enableLanguageServer": {
           "default": true,
-          "description": "補完・ホバー・診断・整形のための言語サーバーを有効にします。無効でもハイライトとスニペットは使えます。",
+          "description": "Enable the local language server for completion, hover, diagnostics, and formatting. Highlighting and snippets work when disabled.",
           "type": "boolean"
         },
         "sabalang.serverArgs": {
           "default": [
             "lsp"
           ],
-          "description": "言語サーバーへ渡す引数です。",
+          "description": "Arguments passed to the language server command. Machine-scoped: workspace settings cannot change this.",
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "scope": "machine"
         },
         "sabalang.serverCommand": {
           "default": "saba",
-          "description": "言語サーバーを起動するコマンド。既定は PATH 上の saba です。",
-          "type": "string"
+          "description": "Command used to start the local language server. Defaults to saba on PATH. Machine-scoped: workspace settings cannot change this.",
+          "type": "string",
+          "scope": "machine"
         }
       },
       "title": "SabaLang"
@@ -74,7 +91,7 @@
       }
     ]
   },
-  "description": "Syntax highlighting, snippets, completion, diagnostics, and formatting for SabaLang (.saba), a beginner-friendly language for Discord bots",
+  "description": "Syntax highlighting, snippets, completion, diagnostics, and formatting for SabaLang (.saba)",
   "displayName": "SabaLang",
   "engines": {
     "vscode": "^1.85.0"
@@ -87,9 +104,9 @@
   "icon": "images/icon.png",
   "keywords": [
     "sabalang",
-    "discord",
-    "bot",
-    "saba"
+    "saba",
+    "programming-language",
+    "language-server"
   ],
   "license": "MIT",
   "main": "./src/extension.js",
@@ -104,5 +121,5 @@
   "scripts": {
     "test": "node --check src/extension.js && node test/extension.test.js"
   },
-  "version": "0.3.1"
+  "version": "0.3.2"
 }
