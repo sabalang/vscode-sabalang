@@ -8,6 +8,8 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 ## [Unreleased]
 
+- READMEへ生成バナー画像を追加しました。
+
 ### 変更
 
 - 次回パッチ版の候補として版を0.3.1へ上げた（タグ付け・リリース・マーケットプレイス公開は未実施）
