@@ -127,7 +127,7 @@ Discord Bot専用言語 [SabaLang](https://sabalang.vercel.app)
 VS Codeマーケットプレイスで「SabaLang」を検索して導入してください。
 言語サーバーを使うため、先にSabaLang本体を導入し、
 `saba --version` が実行できる状態にしてください。手順は
-[はじめに](https://github.com/sabalang/sabalang/blob/main/GETTING_STARTED.ja.md)
+[はじめに](https://github.com/sabalang/sabalang/blob/main/GETTING_STARTED.md)
 を見てください。ハイライトとスニペットは言語サーバーなしでも
 使えます。
 
