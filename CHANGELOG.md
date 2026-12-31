@@ -8,12 +8,14 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
 - docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
 - READMEへ生成バナー画像を追加しました。
 
 ### 変更
 
-- 次回パッチ版の候補として版を0.3.1へ上げた（タグ付け・リリース・マーケットプレイス公開は未実施）
+- 版を0.3.1へ上げ、タグ付けとGitHub Releaseを行った
 - READMEを日本語正本に統一し、導入案内を実態へ合わせた（マーケットプレイス未公開のためVSIX導入を正とし、検索導入の案内をやめた）
 - VSIX作成をCI・Releaseと同じ公式 `vsce package` へそろえた（手書きマニフェストのスクリプトはオフライン予備として明記）
 - マーケットプレイス向けメタデータを改善し、公開をPAT方式からGitHub Actions Trusted Publishing（OIDC）方式へ切り替えた

@@ -8,6 +8,8 @@ Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
 - Added explanatory illustrations and flow diagrams to the docs, CONTRIBUTING, SECURITY, and related pages.
 - Japanese-canonical documentation (README, CONTRIBUTING, SECURITY,
   CHANGELOG, release draft), with English versions in `.en.md` files.
