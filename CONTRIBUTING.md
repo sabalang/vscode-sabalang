@@ -1,5 +1,7 @@
 # 🤝 コントリビューション
 
+![SabaLang 説明画像：鯖と吹き出し・音声波形・盾](assets/sabalang-docs.jpg)
+
 [日本語](CONTRIBUTING.md) | [English](CONTRIBUTING.en.md)
 
 SabaLang VS Code拡張への関心をありがとうございます。日本語版が正本です。

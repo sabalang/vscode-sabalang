@@ -2,6 +2,8 @@
 
 # SabaLang for VS Code
 
+![SabaLang illustration: mackerel with a speech bubble, audio waveform, and shield](assets/sabalang-docs.jpg)
+
 [日本語](README.md) | [English](README.en.md)
 
 Syntax highlighting, snippets, completion, hover, diagnostics,

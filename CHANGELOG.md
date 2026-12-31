@@ -8,6 +8,7 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 ## [Unreleased]
 
+- docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
 - READMEへ生成バナー画像を追加しました。
 
 ### 変更

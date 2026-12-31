@@ -8,6 +8,7 @@ Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+- Added explanatory illustrations and flow diagrams to the docs, CONTRIBUTING, SECURITY, and related pages.
 - Japanese-canonical documentation (README, CONTRIBUTING, SECURITY,
   CHANGELOG, release draft), with English versions in `.en.md` files.
 - CI/workflow updates (Node.js 24, Python 3.13 where applicable),

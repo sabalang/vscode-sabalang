@@ -2,6 +2,8 @@
 
 # SabaLang VS Code拡張
 
+![SabaLang の流れ図：書く、確かめる、変換する、動かす](assets/sabalang-flow.jpg)
+
 [日本語](README.md) | [English](README.en.md)
 
 SabaLang（本体: https://github.com/sabalang/sabalang）のVS Code拡張です。シンタックスハイライト・スニペット・補完・診断・整形を提供します。
