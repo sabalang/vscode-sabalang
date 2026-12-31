@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
+
 - VSIX生成を公式 `vsce package` へ切り替えた（手書きマニフェスト
   ではマーケットプレイス上で非公開扱いになり検索に出ないため）
 

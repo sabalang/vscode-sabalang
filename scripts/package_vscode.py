@@ -22,6 +22,7 @@ FILES = (
     "src/extension.js",
     "images/icon.png",
     "README.md",
+    "README.en.md",
     "CHANGELOG.md",
     "LICENSE",
 )
