@@ -9,3 +9,8 @@ test/**
 .editorconfig
 .gitignore
 release-notes.md
+docs/**
+CONTRIBUTING*.md
+SECURITY*.md
+CHANGELOG.en.md
+README.en.md

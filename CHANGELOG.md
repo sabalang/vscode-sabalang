@@ -1,20 +1,30 @@
 # 📝 更新履歴
 
+[日本語](CHANGELOG.md) | [English](CHANGELOG.en.md)
+
+SabaLang VS Code拡張の主な変更を記録します。形式は
+Keep a Changelog、版はSemantic Versioningに従います。
+日本語版が正本です。
+
 ## [Unreleased]
 
-- VSIX生成を公式 `vsce package` へ切り替えた（手書きマニフェスト
-  ではマーケットプレイス上で非公開扱いになり検索に出ないため）
+## [0.3.1] - 2026-12-31
 
-- マーケットプレイス向けメタデータを改善した（英語の説明文、
-  Q&Aリンク、README冒頭の英語説明と導入案内、ローカル言語
-  サーバーのみでDiscord接続・秘密値の読み取りをしない旨の明記）
-- マーケットプレイス公開をPAT方式からGitHub Actions Trusted
-  Publishing（OIDC）方式へ切り替えた（PAT・Secrets不要、
-  Marketplace側のポリシー登録が前提）
+- docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
+- READMEへ生成バナー画像を追加しました。
 
-- READMEのVSIX導入コマンドを現行版のファイル名へ修正した
-- タグpushでVSIXとSHA256SUMSをGitHub Releaseへ添付する
-  リリースワークフローを追加した
+### 変更
+
+- 版を0.3.1へ上げ、タグ付けとGitHub Releaseを行った
+- READMEを日本語正本に統一し、導入案内を実態へ合わせた（マーケットプレイス未公開のためVSIX導入を正とし、検索導入の案内をやめた）
+- VSIX作成をCI・Releaseと同じ公式 `vsce package` へそろえた（手書きマニフェストのスクリプトはオフライン予備として明記）
+- マーケットプレイス向けメタデータを改善し、公開をPAT方式からGitHub Actions Trusted Publishing（OIDC）方式へ切り替えた
+- CI・公開・リリースのワークフローをNode.js 24・Python 3.13へ更新し、相対リンク検査を追加した。Dependabotは週次・グループ化・上限3件にそろえた
+
+### 追加
+
+- タグpushでVSIXとSHA256SUMSをGitHub Releaseへ添付するリリースワークフローを追加した
+- CONTRIBUTING・SECURITY（日本語正本・英語版）と、リリース準備の下書き（`docs/release-draft.md`）を追加した
 
 ## 0.3.0
 
