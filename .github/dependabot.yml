@@ -1,7 +1,16 @@
-# 📌 依存関係の更新を週次で確認する
+# 🤖 依存関係の更新PRを週次で受け取る
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    commit-message:
+      prefix: "ci(deps)"
+    open-pull-requests-limit: 3
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch

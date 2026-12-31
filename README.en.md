@@ -26,9 +26,8 @@ with built-in safety mechanisms.
 
 ## Install
 
-Install this extension from the Visual Studio Code Marketplace:
-search for "SabaLang" in the Extensions view, or open the
-[Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.sabalang).
+This extension is not on the Visual Studio Code Marketplace yet.
+Install it from a VSIX file instead (see below).
 
 Completion, hover, diagnostics, and formatting use the language
 server built into SabaLang. Install SabaLang first so that
@@ -68,7 +67,8 @@ Prebuilt VSIX files are attached to this repository's
 You can also build one from the repository:
 
 ```bash
-python3 scripts/package_vscode.py
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 code --install-extension dist/sabalang-vscode-0.3.0.vsix
 ```
 

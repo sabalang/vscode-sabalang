@@ -6,7 +6,7 @@ SabaLang（本体: https://github.com/sabalang/sabalang）のVS Code拡張です
 
 ## 📦 導入
 
-VS Codeマーケットプレイスで「SabaLang」を検索して導入してください。
+この拡張はまだVS Codeマーケットプレイスへ公開していないため、下記のVSIXから導入してください。
 
 補完・ホバー・診断・整形は、SabaLang本体の言語サーバー
 （`saba lsp`）をローカルで起動して使います。Discordへは接続せず、
@@ -20,7 +20,8 @@ VS Codeマーケットプレイスで「SabaLang」を検索して導入して�
 にも添付します。自分で作る場合は次のとおりです。
 
 ```bash
-python3 scripts/package_vscode.py
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 code --install-extension dist/sabalang-vscode-0.3.0.vsix
 ```
 
@@ -36,5 +37,8 @@ PATは不要で、Marketplace側へのポリシー登録が前提です。
 
 ```bash
 npm test
-python3 scripts/package_vscode.py
+mkdir -p dist
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
 ```
+
+VSIXはCIと同じ公式 `vsce package` で作ります。`scripts/package_vscode.py` はオフライン用の予備経路です。
