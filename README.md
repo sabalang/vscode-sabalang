@@ -21,8 +21,8 @@ SabaLang（本体: https://github.com/sabalang/sabalang）のVS Code拡張です
 
 ```bash
 mkdir -p dist
-npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
-code --install-extension dist/sabalang-vscode-0.3.0.vsix
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.1.vsix
+code --install-extension dist/sabalang-vscode-0.3.1.vsix
 ```
 
 ファイル名には拡張の版が入ります。違う場合は `dist/` に実際に
@@ -38,7 +38,13 @@ PATは不要で、Marketplace側へのポリシー登録が前提です。
 ```bash
 npm test
 mkdir -p dist
-npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.0.vsix
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.1.vsix
 ```
 
 VSIXはCIと同じ公式 `vsce package` で作ります。`scripts/package_vscode.py` はオフライン用の予備経路です。
+
+## 📚 ドキュメント
+
+- [コントリビューション](CONTRIBUTING.md) / [セキュリティ](SECURITY.md)
+- [更新履歴](CHANGELOG.md)
+- [リリース準備の下書き](docs/release-draft.md)
