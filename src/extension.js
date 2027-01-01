@@ -19,6 +19,10 @@ class LanguageClient {
 
   // 📌 起動する
   start() {
+    // 💡 多重起動を防ぐ
+    if (this.process) {
+      return;
+    }
     // 🔐 制限付きモードではローカルプロセスを起動しない
     if (!vscode.workspace.isTrusted) {
       this.output.appendLine(
@@ -35,8 +39,7 @@ class LanguageClient {
     const command = config.get("serverCommand", "saba");
     const args = config.get("serverArgs", ["lsp"]);
     // 🔐 シェルを経由せず、引数配列のまま起動する
-    // 💡 Windowsでは .cmd/.bat のシムではなく実行ファイルの
-    // パス（.exe）を sabalang.serverCommand へ指定する
+    // 💡 Windowsでは .cmd/.bat ではなく .exe を指定する
     this.process = spawn(command, args, {
       cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
       shell: false,
@@ -51,13 +54,12 @@ class LanguageClient {
       this.output.appendLine(
         "saba が導入され、PATHから実行できるか確認してください。" +
         "設定 sabalang.serverCommand でも指定できます。");
+      this.rejectPending(new Error(`起動に失敗しました: ${error.message}`));
+      this.process = null;
     });
     this.process.on("exit", (code) => {
       this.output.appendLine(`言語サーバーが終了しました（${code}）。`);
-      for (const { reject } of this.pending.values()) {
-        reject(new Error("言語サーバーが終了しました"));
-      }
-      this.pending.clear();
+      this.rejectPending(new Error("言語サーバーが終了しました"));
       this.process = null;
     });
     this.request("initialize", {
@@ -73,6 +75,14 @@ class LanguageClient {
     }).catch((error) => {
       this.output.appendLine(`初期化に失敗しました: ${error.message}`);
     });
+  }
+
+  // 📌 未完了の要求をすべて失敗させる
+  rejectPending(error) {
+    for (const { reject } of this.pending.values()) {
+      reject(error);
+    }
+    this.pending.clear();
   }
 
   // 📌 停止する
@@ -144,7 +154,12 @@ class LanguageClient {
       }
       const body = this.buffer.subarray(start, start + length);
       this.buffer = this.buffer.subarray(start + length);
-      this.onMessage(JSON.parse(body.toString("utf8")));
+      try {
+        this.onMessage(JSON.parse(body.toString("utf8")));
+      } catch (error) {
+        this.output.appendLine(
+          `言語サーバーの応答を解析できませんでした: ${error.message}`);
+      }
     }
   }
 
@@ -167,9 +182,7 @@ class LanguageClient {
           const range = new vscode.Range(
             item.range.start.line, item.range.start.character,
             item.range.end.line, item.range.end.character);
-          const severity = item.severity === 2
-            ? vscode.DiagnosticSeverity.Warning
-            : vscode.DiagnosticSeverity.Error;
+          const severity = diagnosticSeverity(item.severity);
           const diagnostic = new vscode.Diagnostic(
             range, item.message, severity);
           diagnostic.source = item.source || "sabalang";
@@ -268,6 +281,12 @@ function activate(context) {
           vscode.window.showWarningMessage(
             "制限付きモードでは検査を実行できません。" +
             "ワークスペースを信頼してから実行してください。");
+          return;
+        }
+        // 💡 未保存の無題ファイルはパスがないため保存を促す
+        if (editor.document.isUntitled) {
+          vscode.window.showWarningMessage(
+            "先に .saba ファイルとして保存してから実行してください。");
           return;
         }
         await editor.document.save();
@@ -400,6 +419,20 @@ function activate(context) {
       }),
   );
   context.subscriptions.push({ dispose: () => client.stop() });
+}
+
+// 📌 LSPの重大度をVS Codeの診断重大度へ変換する
+function diagnosticSeverity(lspSeverity) {
+  if (lspSeverity === 2) {
+    return vscode.DiagnosticSeverity.Warning;
+  }
+  if (lspSeverity === 3) {
+    return vscode.DiagnosticSeverity.Information;
+  }
+  if (lspSeverity === 4) {
+    return vscode.DiagnosticSeverity.Hint;
+  }
+  return vscode.DiagnosticSeverity.Error;
 }
 
 // 📌 無効化

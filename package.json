@@ -119,7 +119,9 @@
     "url": "https://github.com/sabalang/vscode-sabalang.git"
   },
   "scripts": {
-    "test": "node --check src/extension.js && node test/extension.test.js"
+    "test": "node --check src/extension.js && node test/extension.test.js",
+    "check:links": "python3 scripts/check_links.py",
+    "check": "npm test && npm run check:links && python3 -m py_compile scripts/check_links.py scripts/package_vscode.py"
   },
   "version": "0.3.2"
 }

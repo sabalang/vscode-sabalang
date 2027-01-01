@@ -1,0 +1,12 @@
+# 📌 Issueテンプレート選択画面の設定
+blank_issues_enabled: false
+contact_links:
+  - name: 言語本体の問題（sabalang/sabalang）
+    url: https://github.com/sabalang/sabalang/issues
+    about: 構文・実行系・言語サーバー（saba lsp）本体の不具合や要望は本体リポジトリへ
+  - name: 脆弱性の報告（Security）
+    url: https://github.com/sabalang/vscode-sabalang/blob/main/SECURITY.md
+    about: 脆弱性は公開イシューではなく、非公開の報告手順を使ってください
+  - name: 公式サイト
+    url: https://sabalang.vercel.app
+    about: SabaLangの概要とドキュメントはこちらです

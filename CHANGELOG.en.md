@@ -2,17 +2,25 @@
 
 [日本語](CHANGELOG.md) | [English](CHANGELOG.en.md)
 
-The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the
-SabaLang VS Code extension; this file is a summary. The format follows
-Keep a Changelog and Semantic Versioning.
+The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the SabaLang VS Code extension; this file is a summary. The format follows Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+- Synced TextMate highlighting with SabaLang core `v0.38.0` (220 built-ins, `silent`, store keywords, Components V2 `layout`, IR v5 bot settings) and added snippets (`command_group`, `send-silent`, `layout`, `embed`, `reminder`).
+- Fixed the `schedule` snippet to match SabaLang core syntax (`daily at ... timezone ...` inside the `{}` block).
+- Improved `src/extension.js` (LSP severity mapping 1–4, JSON parse guard, duplicate-start guard, pending rejection on spawn error, untitled file check guard).
+- Added `.vscode/` developer setup, GitHub Issue/PR templates, `check:links` / `check` npm scripts, expanded tests, and CI Python helper checks.
+- Aligned `.editorconfig`, Python line lengths (≤ 79 chars), and single-line emoji-prefixed Japanese comments with repository conventions.
+- Redesigned README, CONTRIBUTING, SECURITY, and release draft docs with structured tables and updated Marketplace/packaging instructions.
+
+## [0.3.2] - 2026-12-31
+
+- Scoped `sabalang.serverCommand` and `sabalang.serverArgs` to `machine`, blocked local server launch in Restricted Mode until trusted, and switched process launches to argument arrays (`shell: false`).
+- Updated README installation guidance for VS Code Marketplace publication (`i-mabu.sabalang`).
+
 ## [0.3.1] - 2026-12-31
 
-- Added explanatory illustrations and flow diagrams to the docs, CONTRIBUTING, SECURITY, and related pages.
-- Japanese-canonical documentation (README, CONTRIBUTING, SECURITY,
-  CHANGELOG, release draft), with English versions in `.en.md` files.
-- CI/workflow updates (Node.js 24, Python 3.13 where applicable),
-  relative-link checking, and release-preparation notes.
-- See the Japanese changelog for the full list.
+- Added explanatory illustrations, flow diagrams, and README banner image.
+- Standardized on Japanese-canonical documentation (README, CONTRIBUTING, SECURITY, CHANGELOG, release draft) with English summaries in `.en.md` files.
+- Switched VSIX packaging to official `vsce package` and Marketplace publishing to Trusted Publishing (OIDC).
+- Updated CI/release workflows (Node.js 24, Python 3.13) and added relative-link checking.

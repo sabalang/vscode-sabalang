@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "拡張機能を実行（Extension Development Host）",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/src/**/*.js"
+      ]
+    },
+    {
+      "name": "拡張テストを実行",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/test/extension.test.js",
+      "console": "integratedTerminal"
+    }
+  ]
+}

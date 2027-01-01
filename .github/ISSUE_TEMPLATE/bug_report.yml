@@ -1,0 +1,36 @@
+# 📌 バグ報告テンプレート
+name: バグ報告 / Bug report
+description: VS Code拡張の不具合を報告する（1イシュー1話題） / Report an extension bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        イシューは小さい話題ごとに一つ作成してください。言語本体の不具合は `sabalang/sabalang` へ報告してください。
+        秘密情報（トークン・パスワード・個人情報）は貼らず、伏せてください。
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 症状 / Symptom
+      description: 何が起きたか / What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順 / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動作 / Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 環境 / Environment
+      description: 拡張版・SabaLang本体版（`saba --version`）・VS Code版・OS
+    validations:
+      required: true

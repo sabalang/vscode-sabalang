@@ -6,79 +6,41 @@
 
 [日本語](README.md) | [English](README.en.md)
 
-Syntax highlighting, snippets, completion, hover, diagnostics,
-formatting, and document symbols for
-[SabaLang](https://sabalang.vercel.app) (`.saba`), a
-beginner-friendly programming language for building Discord bots
-with built-in safety mechanisms.
+Syntax highlighting, snippets, completion, hover, diagnostics, formatting, and document symbols for [SabaLang](https://sabalang.vercel.app) (`.saba`, Marketplace ID: `i-mabu.sabalang`). The Japanese [README.md](README.md) is canonical.
 
-## Features
+> **Current baseline**: Extension `0.3.2` aligned with SabaLang core `v0.38.0` (220 built-in functions, reserved words, `layout`, `silent`, and more; unreleased changes are tracked under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)).
 
-- Syntax highlighting for declarations, statements, strings,
-  interpolation, comments, and numbers
-- Snippets for bot declarations, commands, events, stores,
-  schedules, buttons, modals, try-catch blocks, and functions
-- Completion for declarations, statements, built-ins, events,
-  intents, option types, and permissions
-- Hover documentation with explanations and examples
-- Diagnostics shown in the editor as you type
-- Formatter for indentation, trailing whitespace, blank lines, and
-  the final newline
-- Document symbols listing the declarations in a file
-- Commands to check the current file (`saba check`) and to restart
-  the language server
+## ✨ Features
 
-## Install
+| Feature | Description | Requires `saba lsp` | Restricted Mode |
+| --- | --- | --- | --- |
+| Syntax highlighting | Declarations, statements, 220 built-ins, string interpolation, comments, numbers, voice, IR v5, and Components V2 | No | Available |
+| Snippets | `bot`, `command`, `command_group`, `on`, `store`, `schedule`, `reminder`, `modal`, `buttons`, `embed`, `layout`, `send-silent`, `try`, `fn`, IR v5 | No | Available |
+| Completion | Declarations, statements, built-ins, events, intents, option types, and permissions | Yes | Disabled |
+| Hover | Explanations and short code examples | Yes | Disabled |
+| Diagnostics | Live syntax and definition errors/warnings | Yes | Disabled |
+| Formatter | Indentation, trailing whitespace, blank lines, and final newline | Yes | Disabled |
+| Document symbols | Outline listing of declarations in a file | Yes | Disabled |
+| Check command | Run `saba check` on the current `.saba` file | Requires `saba` CLI | Disabled |
 
-Install it from the Visual Studio Code Marketplace by searching for
-"SabaLang", or from a VSIX file attached to this repository's
-GitHub Releases (see below).
+## 📦 Install
 
-Completion, hover, diagnostics, and formatting use the language
-server built into SabaLang. Install SabaLang first so that
-`saba --version` works:
+| Method | Steps | Best for |
+| --- | --- | --- |
+| VS Code Marketplace | Search for `SabaLang` (`i-mabu.sabalang`) in the Extensions view ([Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.sabalang)) | Everyday use and automatic updates |
+| GitHub Release VSIX | Download `.vsix` from [Releases](https://github.com/sabalang/vscode-sabalang/releases) and run `code --install-extension <file>` | Pinning a version or offline installs |
+| Build from source | Package with official `vsce package` below and install the generated `.vsix` | Local development and testing |
+
+### Prerequisite (for language server features)
+
+Install SabaLang so that `saba --version` works. Syntax highlighting and snippets work without it.
 
 ```bash
 pipx install "sabalang[discord]"
 saba --version
 ```
 
-See [Getting started](https://github.com/sabalang/sabalang/blob/main/GETTING_STARTED.en.md)
-for details. Syntax highlighting and snippets work without the
-language server.
-
-## Privacy and safety
-
-The extension only starts the local `saba lsp` language server
-command on your machine. It does not connect to external services,
-and it never reads or displays secrets. Diagnostics run locally in
-the editor.
-
-The server command and arguments (`sabalang.serverCommand` /
-`sabalang.serverArgs`) are machine-scoped settings, so workspace
-`.vscode/settings.json` files cannot change them. In restricted
-mode (untrusted workspace) the language server is not started;
-highlighting and snippets still work. The server is started with an
-argument array, without a shell. On Windows, point
-`sabalang.serverCommand` at the executable (`.exe`) rather than a
-`.cmd` / `.bat` shim.
-
-## Settings
-
-| Setting | Default | Description |
-|---|---|---|
-| `sabalang.enableLanguageServer` | `true` | Use the language server. Highlighting and snippets work even when disabled |
-| `sabalang.serverCommand` | `saba` | Command used to start the language server (machine scope) |
-| `sabalang.serverArgs` | `["lsp"]` | Arguments passed to the language server (machine scope) |
-
-If `saba` is not on your `PATH`, point `sabalang.serverCommand` at
-the executable.
-
-## Installing from a VSIX file
-
-Prebuilt VSIX files are attached to this repository's
-[GitHub Releases](https://github.com/sabalang/vscode-sabalang/releases).
-You can also build one from the repository:
+### Build and install a VSIX from source
 
 ```bash
 mkdir -p dist
@@ -86,39 +48,56 @@ npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.2.vsix
 code --install-extension dist/sabalang-vscode-0.3.2.vsix
 ```
 
-The file name contains the extension version; if it differs, use the
-`.vsix` file actually created under `dist/`.
+The file name uses the version from `package.json`. If it differs, pass the `.vsix` created under `dist/`.
 
-## Development
+## ⚙️ Settings and Commands
 
-```bash
-npm test
-```
+### Settings
 
-There are no dependencies. The VSIX is built by
-`scripts/package_vscode.py` using only the Python standard library.
-Marketplace publishing uses GitHub Actions Trusted Publishing
-(OIDC) via the `publish-vscode.yml` workflow.
+| Setting | Type | Default | Scope | Description |
+| --- | --- | --- | --- | --- |
+| `sabalang.enableLanguageServer` | `boolean` | `true` | Standard (restricted in untrusted mode) | Enable or disable the local language server |
+| `sabalang.serverCommand` | `string` | `"saba"` | `machine` | Command used to start the language server and file check (cannot be overridden by workspace settings) |
+| `sabalang.serverArgs` | `string[]` | `["lsp"]` | `machine` | Arguments passed to the language server (cannot be overridden by workspace settings) |
 
-## Support
+### Commands
 
-Questions and bug reports are welcome in
-[GitHub Issues](https://github.com/sabalang/vscode-sabalang/issues).
-Please do not paste secrets into issues.
+| Command ID | Title | Purpose |
+| --- | --- | --- |
+| `sabalang.restartLanguageServer` | `SabaLang: Restart Language Server` | Stop and restart the language server |
+| `sabalang.checkCurrentFile` | `SabaLang: Check Current File` | Save the active `.saba` file and run `saba check` |
+
+## 🔐 Privacy and Safety
+
+| Area | How it works |
+| --- | --- |
+| Local-only execution | Only starts local `saba lsp` / `saba check`; no external connections and no secret reading or display |
+| Machine-scoped settings | `sabalang.serverCommand` / `sabalang.serverArgs` cannot be overridden by repository `.vscode/settings.json` files |
+| Restricted Mode | Local processes are not launched until the workspace is trusted; highlighting and snippets keep working |
+| No shell execution | Uses argument arrays (`shell: false` / `execFile`) without invoking a shell |
+| Windows note | Point `sabalang.serverCommand` at the executable (`.exe`), not a `.cmd` / `.bat` shim |
+
+## 🛠️ Development
+
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Syntax check (`node --check`) and extension tests (grammar, snippets, config, safety, restricted mode) |
+| `npm run check:links` | Check relative links in Markdown and HTML (`scripts/check_links.py`) |
+| `npm run check` | Run tests, link check, and Python helper syntax check |
+| `npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-$(node -p \"require('./package.json').version\").vsix"` | Build the VSIX with the official tool used by CI and Releases |
+| `python3 scripts/package_vscode.py` | Offline fallback VSIX builder using only the Python standard library |
+
+Marketplace publishing uses GitHub Actions Trusted Publishing (OIDC) via `publish-vscode.yml`. Open the repository in VS Code to use the bundled `.vscode/` setup (recommended extensions, `F5` launch, tasks, and formatting) and `.editorconfig`.
+
+## 📚 Documentation
+
+| Japanese (Canonical) | English | Topic |
+| --- | --- | --- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | [CONTRIBUTING.en.md](CONTRIBUTING.en.md) | Development workflow, coding conventions, and PR guide |
+| [SECURITY.md](SECURITY.md) | [SECURITY.en.md](SECURITY.en.md) | Vulnerability reporting and scope |
+| [CHANGELOG.md](CHANGELOG.md) | [CHANGELOG.en.md](CHANGELOG.en.md) | Change history |
+| [docs/release-draft.md](docs/release-draft.md) | [docs/release-draft.en.md](docs/release-draft.en.md) | Draft notes for the next release |
 
 ## License
 
 MIT License ([LICENSE](LICENSE)).
-
-
----
-
-## 日本語
-
-日本語の説明は正本の [README.md](README.md) を見てください。
-
-## 📚 Documentation
-
-- [Contributing](CONTRIBUTING.en.md) / [Security](SECURITY.en.md)
-- [Changelog](CHANGELOG.en.md)
-- [Release preparation draft](docs/release-draft.en.md)
