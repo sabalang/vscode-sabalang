@@ -8,7 +8,7 @@
 
 [SabaLang](https://sabalang.vercel.app)（[本体リポジトリ](https://github.com/sabalang/sabalang)、`.saba`）のVS Code拡張（Marketplace ID: `i-mabu.sabalang`）です。シンタックスハイライト・スニペット・補完・ホバー・診断・整形・ドキュメントシンボルを提供します。
 
-> **次期パッチ版候補（未公開）**: 拡張パッケージ `0.3.4` ／ 公開済み本体 `v0.38.0` の組み込み関数220件・予約語・`layout`・`silent` 等に追随し、CHANGELOG整合検査を追加（変更は [CHANGELOG.md](CHANGELOG.md) を参照）。
+> **公開済みリリース**: 拡張パッケージ `0.3.4`（[GitHub Release](https://github.com/sabalang/vscode-sabalang/releases/tag/v0.3.4)・VS Code Marketplace `i-mabu.sabalang` 公開済み）。構文定義の組み込み関数220件・予約語・`layout`・`silent` 等は本体 `v0.38.0` で検証し、最新公開本体 `v0.39.2` と併用できます（変更は [CHANGELOG.md](CHANGELOG.md) を参照）。
 
 ## ✨ 機能一覧
 
@@ -33,9 +33,13 @@
 
 ### 前提（言語サーバーを使う場合）
 
-補完・ホバー・診断・整形はSabaLang本体の `saba lsp` をローカル起動して使います。先に本体を導入し、`saba --version` が動く状態にしてください（ハイライトとスニペットは本体なしでも動作します）。
+補完・ホバー・診断・整形はSabaLang本体の `saba lsp` をローカル起動して使います。先に本体（最新公開 [`v0.39.2`](https://github.com/sabalang/sabalang/releases/tag/v0.39.2)）を導入し、`saba --version` が動く状態にしてください（ハイライトとスニペットは本体なしでも動作します）。
 
 ```bash
+# 1行インストーラー（macOS / Linux、既定はGo版）
+curl -fsSL https://raw.githubusercontent.com/sabalang/sabalang/main/install.sh | sh
+
+# Python版（PyPI）を使う場合
 pipx install "sabalang[discord]"
 saba --version
 ```

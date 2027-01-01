@@ -35,13 +35,13 @@ const japaneseReadme = fs.readFileSync(
 const englishReadme = fs.readFileSync(
   path.join(root, "README.en.md"), "utf8");
 assert.ok(
-  japaneseReadme.includes("次期パッチ版候補（未公開）") &&
+  japaneseReadme.includes("公開済みリリース") &&
   japaneseReadme.includes(`拡張パッケージ \`${pkg.version}\``),
-  "Japanese README must mark the package version as unpublished");
+  "Japanese README must match the published package version");
 assert.ok(
-  englishReadme.includes("not yet published") &&
+  englishReadme.includes("Published release") &&
   englishReadme.includes(`Extension package \`${pkg.version}\``),
-  "English README must mark the package version as unpublished");
+  "English README must match the published package version");
 for (const readme of [japaneseReadme, englishReadme]) {
   assert.ok(
     readme.includes(`dist/sabalang-vscode-${pkg.version}.vsix`),
@@ -49,10 +49,9 @@ for (const readme of [japaneseReadme, englishReadme]) {
 }
 for (const draft of ["release-draft.md", "release-draft.en.md"]) {
   const content = fs.readFileSync(path.join(root, "docs", draft), "utf8");
-  assert.ok(content.includes("v0.3.2"), `${draft} must retain the released version`);
   assert.ok(
     content.includes(`v${pkg.version}`),
-    `${draft} must identify the next candidate`);
+    `${draft} must record the current released version`);
 }
 // 💡 Releaseワークフローと同じ規則で現行版のCHANGELOG節を検査する
 const escapedVersion = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
