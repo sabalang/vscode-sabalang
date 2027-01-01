@@ -34,8 +34,12 @@ jobs:
       # 💡 補助スクリプトの構文とオフラインVSIX作成を確認する
       - name: Check Python scripts
         run: |
-          python3 -m py_compile scripts/check_links.py scripts/package_vscode.py
+          python3 -m py_compile \
+            scripts/check_links.py \
+            scripts/package_vscode.py \
+            scripts/check_vsix.py
           python3 - <<'PY'
+          import subprocess
           import sys
           import tempfile
           from pathlib import Path
@@ -45,11 +49,17 @@ jobs:
               target = package_vscode.build_vsix(Path(tmp))
               assert target.is_file()
               print("offline vsix ok:", target.name)
+              subprocess.run(
+                  [sys.executable, "scripts/check_vsix.py", str(target)],
+                  check=True,
+              )
           PY
       - name: Build VSIX
         run: |
           mkdir -p dist
-          npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-$(node -p "require('./package.json').version").vsix"
+          VERSION="$(node -p 'require("./package.json").version')"
+          npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-${VERSION}.vsix"
           ls -l dist/*.vsix
+          python3 scripts/check_vsix.py "dist/sabalang-vscode-${VERSION}.vsix"
       - name: Check relative links
         run: python3 scripts/check_links.py

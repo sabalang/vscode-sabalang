@@ -12,14 +12,16 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 - SabaLang本体 `v0.38.0` の組み込み関数220件・`silent`・`global_store` / `guild_store` / `member_store`・Components V2（`layout` 等）・IR v5設定語のシンタックスハイライトを追随させた
 - `command_group`・`send-silent`・`layout`・`embed`・`reminder` のスニペットを追加した
-- `.vscode/`（推奨拡張・書式設定・デバッグ起動・タスク）、`.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` を追加した
+- `.vscode/`（推奨拡張・書式設定・デバッグ起動・タスク）、`.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md` を追加し、Python生成キャッシュを `.gitignore` の対象にした
 - `package.json` に `check:links` / `check` スクリプトを追加し、CIでPython補助スクリプトの構文チェックとオフラインVSIX作成チェックも実行するようにした
 - `test/extension.test.js` に文法正規表現・重複語・スニペット規約・`.vscode/` JSON・偽vscodeでの制限付きモード／無題ファイル検査を追加した
+- 公式 `vsce` とオフライン予備VSIXの両方について、埋め込み `package.json`・VSIX Identity・文法／言語設定／スニペットの参照とJSONを検査するようにした
 
 ### 変更
 
 - `README.md`・`README.en.md`・`CONTRIBUTING.md`・`CONTRIBUTING.en.md`・`SECURITY.md`・`SECURITY.en.md`・`docs/release-draft.md` を表形式で読みやすく整理し、Marketplace公開済み状況・`vsce package` 手順へ合わせた
 - `src/extension.js` のLSP重大度変換（1〜4）、受信JSON解析エラー保護、多重起動防止、起動エラー時の保留要求解放、無題ファイル検査ガードを改善した
+- LSPの `initialize` 応答前に文書通知やcompletion要求を送らず、初期化後に開いている文書を同期するようにした
 - `.editorconfig` を本体規約（スペース2／Python 4・79文字以内・LF等）へ統一し、`scripts/*.py`・ワークフロー・`src/extension.js` のコメントと行長を規約にそろえた
 
 ### 修正
