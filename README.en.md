@@ -6,9 +6,9 @@
 
 [日本語](README.md) | [English](README.en.md)
 
-Syntax highlighting, snippets, completion, hover, diagnostics, formatting, and document symbols for [SabaLang](https://sabalang.vercel.app) (`.saba`, Marketplace ID: `i-mabu.sabalang`). The Japanese [README.md](README.md) is canonical.
+Syntax highlighting, snippets, completion, hover, diagnostics, formatting, and document symbols for [SabaLang](https://sabalang.vercel.app) ([core repository](https://github.com/sabalang/sabalang), `.saba`, Marketplace ID: `i-mabu.sabalang`). The Japanese [README.md](README.md) is canonical.
 
-> **Current baseline**: Extension `0.3.2` aligned with SabaLang core `v0.38.0` (220 built-in functions, reserved words, `layout`, `silent`, and more; unreleased changes are tracked under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)).
+> **Upcoming patch candidate (not yet published)**: Extension package `0.3.3` aligned with released SabaLang core `v0.38.0` (220 built-in functions, reserved words, `layout`, `silent`, and more; changes are tracked under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)).
 
 ## ✨ Features
 
@@ -44,8 +44,8 @@ saba --version
 
 ```bash
 mkdir -p dist
-npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.2.vsix
-code --install-extension dist/sabalang-vscode-0.3.2.vsix
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.3.vsix
+code --install-extension dist/sabalang-vscode-0.3.3.vsix
 ```
 
 The file name uses the version from `package.json`. If it differs, pass the `.vsix` created under `dist/`.

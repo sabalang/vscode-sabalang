@@ -10,6 +10,7 @@ class LanguageClient {
   constructor(output) {
     this.output = output;
     this.process = null;
+    this.ready = false;
     this.buffer = Buffer.alloc(0);
     this.nextId = 1;
     this.pending = new Map();
@@ -44,6 +45,7 @@ class LanguageClient {
       cwd: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath,
       shell: false,
     });
+    this.ready = false;
     this.process.stdout.on("data", (chunk) => this.onData(chunk));
     this.process.stderr.on("data", (chunk) => {
       this.output.append(chunk.toString());
@@ -68,6 +70,7 @@ class LanguageClient {
         ?? null,
       capabilities: {},
     }).then(() => {
+      this.ready = true;
       this.notify("initialized", {});
       for (const document of vscode.workspace.textDocuments) {
         this.open(document);
@@ -96,6 +99,7 @@ class LanguageClient {
     } catch {
       this.process.kill();
     }
+    this.ready = false;
     this.process = null;
   }
 
@@ -110,6 +114,9 @@ class LanguageClient {
     if (!this.process) {
       return Promise.reject(new Error("言語サーバーが起動していません"));
     }
+    if (!this.ready && method !== "initialize") {
+      return Promise.reject(new Error("言語サーバーを初期化しています"));
+    }
     const id = this.nextId++;
     const payload = { jsonrpc: "2.0", id, method, params };
     return new Promise((resolve, reject) => {
@@ -120,7 +127,7 @@ class LanguageClient {
 
   // 📌 通知を送る
   notify(method, params) {
-    if (this.process) {
+    if (this.process && (this.ready || method === "initialized")) {
       this.write({ jsonrpc: "2.0", method, params });
     }
   }

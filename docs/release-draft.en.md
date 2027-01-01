@@ -7,5 +7,5 @@ Draft release preparation for the SabaLang VS Code extension. The Japanese [rele
 | Field | Value |
 | --- | --- |
 | Current release | `v0.3.2` (GitHub Release created, published on VS Code Marketplace as `i-mabu.sabalang`) |
-| Next candidate | `v0.3.3` or `v0.4.0` (decided by scope) |
+| Next candidate (unpublished) | `v0.3.3` (patch fixes and verification improvements) |
 | Change list | [CHANGELOG.md](../CHANGELOG.md) under `[Unreleased]` |

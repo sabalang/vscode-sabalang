@@ -8,8 +8,9 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the SabaLang VS Code 
 
 - Synced TextMate highlighting with SabaLang core `v0.38.0` (220 built-ins, `silent`, store keywords, Components V2 `layout`, IR v5 bot settings) and added snippets (`command_group`, `send-silent`, `layout`, `embed`, `reminder`).
 - Fixed the `schedule` snippet to match SabaLang core syntax (`daily at ... timezone ...` inside the `{}` block).
-- Improved `src/extension.js` (LSP severity mapping 1–4, JSON parse guard, duplicate-start guard, pending rejection on spawn error, untitled file check guard).
-- Added `.vscode/` developer setup, GitHub Issue/PR templates, `check:links` / `check` npm scripts, expanded tests, and CI Python helper checks.
+- Improved `src/extension.js` (LSP severity mapping 1–4, JSON parse guard, duplicate-start guard, pending rejection on spawn error, untitled-file check guard, and gating document notifications/requests until LSP initialization completes).
+- Added `.vscode/` developer setup, GitHub Issue/PR templates, Python cache ignores, `check:links` / `check` npm scripts, expanded tests, and CI Python helper checks.
+- Added verification of official and offline VSIX contents, embedded package metadata, VSIX identity, and referenced grammar, language-configuration, and snippets JSON.
 - Aligned `.editorconfig`, Python line lengths (≤ 79 chars), and single-line emoji-prefixed Japanese comments with repository conventions.
 - Redesigned README, CONTRIBUTING, SECURITY, and release draft docs with structured tables and updated Marketplace/packaging instructions.
 
