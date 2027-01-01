@@ -8,7 +8,7 @@
 
 Syntax highlighting, snippets, completion, hover, diagnostics, formatting, and document symbols for [SabaLang](https://sabalang.vercel.app) ([core repository](https://github.com/sabalang/sabalang), `.saba`, Marketplace ID: `i-mabu.sabalang`). The Japanese [README.md](README.md) is canonical.
 
-> **Upcoming patch candidate (not yet published)**: Extension package `0.3.4` aligned with released SabaLang core `v0.38.0` (220 built-in functions, reserved words, `layout`, `silent`, and more) plus changelog validation (see [CHANGELOG.md](CHANGELOG.md)).
+> **Published release**: Extension package `0.3.4` (published on [GitHub Releases](https://github.com/sabalang/vscode-sabalang/releases/tag/v0.3.4) and VS Code Marketplace `i-mabu.sabalang`). Grammar definitions (220 built-ins, reserved words, `layout`, `silent`, etc.) are verified against core `v0.38.0` and work with latest published core `v0.39.2` (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## ✨ Features
 
@@ -33,9 +33,13 @@ Syntax highlighting, snippets, completion, hover, diagnostics, formatting, and d
 
 ### Prerequisite (for language server features)
 
-Install SabaLang so that `saba --version` works. Syntax highlighting and snippets work without it.
+Install SabaLang core (latest published [`v0.39.2`](https://github.com/sabalang/sabalang/releases/tag/v0.39.2)) so that `saba --version` works. Syntax highlighting and snippets work without it.
 
 ```bash
+# One-line installer (macOS / Linux, Go runtime by default)
+curl -fsSL https://raw.githubusercontent.com/sabalang/sabalang/main/install.sh | sh
+
+# Or Python runtime (PyPI)
 pipx install "sabalang[discord]"
 saba --version
 ```

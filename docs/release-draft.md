@@ -6,9 +6,9 @@ SabaLang VS Code拡張の次回リリース準備の下書きです。日本語�
 
 | 項目 | 内容 |
 | --- | --- |
-| 現行リリース | `v0.3.2`（GitHub Release作成済み・VS Code Marketplace `i-mabu.sabalang` 公開済み） |
-| 次回候補（未公開） | `v0.3.4`（`v0.3.3` はCHANGELOG節不足でRelease未作成のため非破壊でパッチ繰り上げ・検査追加） |
-| 変更一覧の正本 | [CHANGELOG.md](../CHANGELOG.md)（`[0.3.4]`・`[0.3.3]`） |
+| 現行リリース | `v0.3.4`（GitHub Release作成済み・VS Code Marketplace `i-mabu.sabalang` 公開済み） |
+| 次回候補（未公開） | `v0.3.5`（未計画・未作成） |
+| 変更一覧の正本 | [CHANGELOG.md](../CHANGELOG.md)（`[Unreleased]`・`[0.3.4]`・`[0.3.3]`） |
 | 公開方式 | タグ `v*` pushで `release.yml` がGitHub Releaseを作成。Marketplace公開は `publish-vscode.yml`（OIDC Trusted Publishing）を手動実行 |
 
 ## ✅ 公開前チェック
@@ -30,7 +30,7 @@ SabaLang VS Code拡張の次回リリース準備の下書きです。日本語�
 
 ### General
 
-- Enhance: SabaLang本体 `v0.38.0` の構文・組み込み関数追随、開発環境整備、LSP接続の安定化、ドキュメント表形式化を含みます
+- Enhance: SabaLang本体 `v0.38.0` の構文・組み込み関数追随（最新公開本体 `v0.39.2` と併用可）、開発環境整備、LSP接続の安定化、ドキュメント表形式化を含みます
 
 ### Verification
 
