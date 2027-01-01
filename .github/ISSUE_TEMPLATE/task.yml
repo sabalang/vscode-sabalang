@@ -1,0 +1,29 @@
+# 📌 作業テンプレート
+name: 作業 / Task
+description: 作業項目（1イシュー1話題） / A unit of work
+labels: [task]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        イシューは小さい話題ごとに一つ作成し、大きな作業は子イシューへ分けてください。
+        作業の節目ごとに進捗・判断・検証結果・残件をコメントで残してください。
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 目的 / Purpose
+      description: なぜ行うか、この話題の範囲
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: 作業内容 / Work
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件 / Done when
+    validations:
+      required: true

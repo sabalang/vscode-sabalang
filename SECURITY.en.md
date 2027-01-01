@@ -4,13 +4,22 @@
 
 [日本語](SECURITY.md) | [English](SECURITY.en.md)
 
-Please do not open a public issue for security problems. Use GitHub
-private vulnerability reporting (the repository's **Security** tab →
-**Report a vulnerability**). If that is unavailable, open an issue
-without details asking for a private contact route. Never include
-real tokens or other secrets.
+## 📌 Reporting a Vulnerability
 
-In scope: secret leakage, unintended external transmission or
-connections, and crafted input leading to crashes or code execution
-in sabalang/vscode-sabalang. This is a small personal project, so responses may take
-time; fixes go into the next release where possible.
+| Situation | Channel |
+| --- | --- |
+| Preferred | GitHub **Security** tab → **Report a vulnerability** (private advisory) |
+| If private reporting is unavailable | Open an issue without technical details asking only for a private contact route |
+
+Never include real tokens, API keys, or personal data in reports.
+
+## 🛡️ Scope
+
+| Category | Details |
+| --- | --- |
+| In scope (`vscode-sabalang`) | Secret leakage, unintended external connections, crashes or code execution from crafted input, bypasses of `machine` scope, Restricted Mode, or `shell: false` |
+| Core repository | For language/runtime/`saba lsp` issues, see [sabalang/sabalang SECURITY.en.md](https://github.com/sabalang/sabalang/blob/main/SECURITY.en.md) |
+
+## ⏱️ Response
+
+This is a small personal project, so responses may take time. Fixes are included in the next release where possible.

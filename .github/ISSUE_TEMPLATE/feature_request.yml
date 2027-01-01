@@ -1,0 +1,21 @@
+# 📌 機能要望テンプレート
+name: 機能要望 / Feature request
+description: VS Code拡張の改善を提案する（1イシュー1話題） / Suggest an improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        イシューは小さい話題ごとに一つ作成してください。大きな提案は分けてください。
+  - type: textarea
+    id: problem
+    attributes:
+      label: 課題 / Problem
+      description: 何をしたいか、何が妨げになっているか / What are you trying to do, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 提案 / Proposed solution
+      description: 安全な既定値（machineスコープ・制限付きモード等）や互換性への影響があれば書いてください

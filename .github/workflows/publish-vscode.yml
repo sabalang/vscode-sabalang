@@ -27,7 +27,7 @@ jobs:
           mkdir -p dist
           npx --yes @vscode/vsce@^4 package --out "dist/sabalang-vscode-$(node -p "require('./package.json').version").vsix"
           ls -l dist/*.vsix
-      # 🔐 Trusted Publishing（OIDC）で公開する。PAT・Secretsは不要で、
-      # Marketplace側にこのリポジトリとワークフローのポリシー登録が前提
+      # 🔐 Trusted Publishing（OIDC）で公開する（PAT・Secrets不要）
+      # 💡 Marketplace側にこのリポジトリとワークフローの登録が前提
       - name: Publish to Marketplace
         run: npx --yes @vscode/vsce@^4 publish --oidc --packagePath dist/*.vsix

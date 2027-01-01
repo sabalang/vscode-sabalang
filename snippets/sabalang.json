@@ -12,8 +12,9 @@
   },
   "schedule": {
     "body": [
-      "schedule $1 daily at \"$2\" {",
-      "  log \"$3\"",
+      "schedule $1 {",
+      "  daily at \"$2\" timezone \"${3:Asia/Tokyo}\"",
+      "  log \"$4\"",
       "}",
       "$0"
     ],
@@ -144,5 +145,66 @@
       "}"
     ],
     "description": "IR v5のenv・http・guild_leave宣言"
+  },
+  "コマンドグループ": {
+    "prefix": "command-group",
+    "body": [
+      "command_group $1 {",
+      "  command $2 {",
+      "    description \"$3\"",
+      "    reply \"$4\"",
+      "  }",
+      "}",
+      "$0"
+    ],
+    "description": "サブコマンドをまとめるグループの雛形"
+  },
+  "通知なし送信": {
+    "prefix": "send-silent",
+    "body": [
+      "send channel \"$1\" silent",
+      "$0"
+    ],
+    "description": "メンション通知なしで送信する"
+  },
+  "Components V2レイアウト": {
+    "prefix": "layout",
+    "body": [
+      "reply {",
+      "  layout {",
+      "    container color \"${1:#5865F2}\" {",
+      "      text \"${2:# 見出し}\"",
+      "      separator small",
+      "      text \"${3:本文}\"",
+      "    }",
+      "  }",
+      "}",
+      "$0"
+    ],
+    "description": "Components V2のlayout返信ブロック"
+  },
+  "Embed返信": {
+    "prefix": "embed",
+    "body": [
+      "reply {",
+      "  embed {",
+      "    title \"$1\"",
+      "    description \"$2\"",
+      "    color \"${3:#5865F2}\"",
+      "  }",
+      "}",
+      "$0"
+    ],
+    "description": "Embed付き返信の雛形"
+  },
+  "リマインダー": {
+    "prefix": "reminder",
+    "body": [
+      "reminder $1(message_text: string) {",
+      "  log message_text",
+      "}",
+      "$0"
+    ],
+    "description": "あとで実行する処理の宣言"
   }
 }

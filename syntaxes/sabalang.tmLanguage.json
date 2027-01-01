@@ -1,6 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "SabaLang",
+  "scopeName": "source.sabalang",
   "patterns": [
     {
       "include": "#comments"
@@ -10,6 +11,9 @@
     },
     {
       "include": "#declarations"
+    },
+    {
+      "include": "#builtin-functions"
     },
     {
       "include": "#keywords"
@@ -63,12 +67,16 @@
         }
       ]
     },
-    "functions": {
+    "builtin-functions": {
       "patterns": [
         {
-          "match": "\\b(random_int|random_number|chance|choice|random_choice|shuffle|count|append|push|join|first|last|sum|keys|trim|strip|lower|upper|split|replace|now|today|timestamp|http_get|http_post|http_put|http_patch|http_delete|http_head|http_request|env|env_list|env_set|env_clear|env_list_add|env_list_remove|env_list_reset|find_channel|find_role|find_member|fetch_message|fetch_messages|create_channel|create_invite|create_forum_post|list_invites|list_channel_overwrites|session_set|session_get|session_exists|session_delete|invite_join|invite_leave|invite_snapshot|invite_stats|download_attachment|local_file|has_permission|has_role|is_owner|is_bot_owner|bot_owner_ids)\\b(?=\\s*\\()",
+          "match": "\\b(abs_number|add_days|add_hours|add_minutes|add_seconds|append|append_record|apply_dictionary|bot_owner_ids|bot_permissions|cancel_reminder|capitalize|ceil_number|chance|channel_overwrite|choice|clamp_number|count|count_records|count_text|create_automod_rule|create_channel|create_dm|create_emoji|create_forum_post|create_forum_tag|create_invite|create_role|create_scheduled_event|create_soundboard_sound|create_sticker|create_thread|create_webhook|current_time|date_parts|days_between|delete_key|delete_recording|dict_entries|dict_from_entries|dict_get|dict_has|dict_merge|dict_remove|dict_set|dict_values|download_attachment|duration_text|emoji_mention|ends_with|entries|enumerate|env|env_clear|env_list|env_list_add|env_list_remove|env_list_reset|env_set|fetch_audit_logs|fetch_member|fetch_message|fetch_messages|find_channel|find_emoji|find_member|find_role|find_scheduled_event|find_soundboard_sound|find_sticker|find_text|find_thread|first|first_attachment|floor_number|format_datetime|format_number|format_percent|frame_image|get_value|guild_emoji|guild_store_for|has_all_permissions|has_all_roles|has_any_permission|has_any_role|has_key|has_permission|has_role|hours_between|http_delete|http_get|http_head|http_patch|http_post|http_put|http_request|image_info|index_of|invite_join|invite_leave|invite_snapshot|invite_stats|invite_stats_for|is_administrator|is_after|is_before|is_blank|is_bot_owner|is_owner|is_today|join|keys|last|last_index_of|lines|list_automod_rules|list_categories|list_channel_overwrites|list_channels|list_emojis|list_forum_tags|list_invites|list_members|list_reaction_users|list_reminders|list_roles|list_scheduled_events|list_soundboard_sounds|list_stickers|list_threads|list_webhooks|local_file|lower|make_image|matches|max_number|member_permissions|member_store_for|merge|merge_records|min_number|minutes_between|now|now_text|open_dm|overlay_image|pad_left|pad_right|parse_datetime|parse_number|percent|process_image|purge_messages|push|random_choice|random_int|random_number|range|reaction_users|recent_records|reminder_count|remove_key|remove_prefix|remove_suffix|repeat_text|replace|replace_dict|reverse_list|reverse_text|reversed_list|role_members|round_number|run_external|schedule_reminder|search_channels|search_members|search_messages|search_roles|seconds_between|session_delete|session_exists|session_get|session_keys|session_set|set_value|shuffle|slice_text|sort_list|sorted_list|split|spoiler_file|stage_instance|start_stage|starts_with|store_count|store_entries|store_sum|strip|substring|sum|time_until|timestamp|title_case|to_number|to_string|to_text|today|top_members|transcribe_file|trim|truncate_text|tts_speakers|unique|unique_list|upper|values|weekday|weekday_name|words)\\b(?=\\s*\\()",
           "name": "support.function.builtin.sabalang"
-        },
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
         {
           "match": "[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()",
           "name": "entity.name.function.call.sabalang"
@@ -82,7 +90,7 @@
           "name": "keyword.control.sabalang"
         },
         {
-          "match": "\\b(let|reply|send|log|defer|followup|edit_message|show_modal|remind|description|option|required|default|min|max|permission|bot_permission|owner_only|bot_owner_only|guild_only|ephemeral|intents|embed|buttons|button|select|field|content|title|update|disable|pages|page|persistent|style|url|emoji|disabled|placeholder|label|paragraph|short|min_length|max_length|footer|color|thumbnail|image|inline|min_values|max_values|components|limit|reset|join_voice|leave_voice|play|speak|pause_playback|resume_playback|stop_playback|start_recording|stop_recording|tts_speakers|transcribe_file|delete_recording|playback_end|recording_end|transcription|voice_recording|speech|consent_notice|max_seconds|notice_channel)\\b",
+          "match": "\\b(let|reply|send|log|defer|followup|edit_message|show_modal|remind|update|disable|silent|reset|global_store|guild_store|member_store|set_presence|description|option|required|default|min|max|permission|bot_permission|owner_only|bot_owner_only|guild_only|ephemeral|only_in_channel_env|intents|prefix|presence|command_sync|timezone|sharding|logging|http|reminder_restart|env|owner_id|owner_env|guild_leave|speech|execution_log|external_commands|allow|override|timeout|max_bytes|max_chars|on_exceed|enabled|embed|buttons|button|select|field|content|title|pages|page|persistent|style|url|emoji|disabled|placeholder|label|paragraph|short|min_length|max_length|footer|color|thumbnail|image|inline|min_values|max_values|components|layout|container|section|separator|action_row|limit|join_voice|leave_voice|play|speak|pause_playback|resume_playback|stop_playback|start_recording|stop_recording|playback_end|recording_end|transcription|voice_recording|consent_notice|max_seconds|notice_channel)\\b",
           "name": "keyword.other.sabalang"
         },
         {
@@ -146,6 +154,5 @@
         }
       ]
     }
-  },
-  "scopeName": "source.sabalang"
+  }
 }
