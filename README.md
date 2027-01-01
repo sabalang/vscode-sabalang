@@ -8,7 +8,7 @@
 
 [SabaLang](https://sabalang.vercel.app)（[本体リポジトリ](https://github.com/sabalang/sabalang)、`.saba`）のVS Code拡張（Marketplace ID: `i-mabu.sabalang`）です。シンタックスハイライト・スニペット・補完・ホバー・診断・整形・ドキュメントシンボルを提供します。
 
-> **次期パッチ版候補（未公開）**: 拡張パッケージ `0.3.3` ／ 公開済み本体 `v0.38.0` の組み込み関数220件・予約語・`layout`・`silent` 等に追随（変更は [CHANGELOG.md](CHANGELOG.md) の `[Unreleased]` を参照）。
+> **次期パッチ版候補（未公開）**: 拡張パッケージ `0.3.4` ／ 公開済み本体 `v0.38.0` の組み込み関数220件・予約語・`layout`・`silent` 等に追随し、CHANGELOG整合検査を追加（変更は [CHANGELOG.md](CHANGELOG.md) を参照）。
 
 ## ✨ 機能一覧
 
@@ -44,8 +44,8 @@ saba --version
 
 ```bash
 mkdir -p dist
-npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.3.vsix
-code --install-extension dist/sabalang-vscode-0.3.3.vsix
+npx --yes @vscode/vsce@^4 package --out dist/sabalang-vscode-0.3.4.vsix
+code --install-extension dist/sabalang-vscode-0.3.4.vsix
 ```
 
 ファイル名には `package.json` の版が入ります。異なる場合は `dist/` に生成された `.vsix` を指定してください。

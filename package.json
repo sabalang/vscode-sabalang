@@ -123,5 +123,5 @@
     "check:links": "python3 scripts/check_links.py",
     "check": "npm test && npm run check:links && python3 -m py_compile scripts/check_links.py scripts/package_vscode.py scripts/check_vsix.py"
   },
-  "version": "0.3.3"
+  "version": "0.3.4"
 }
