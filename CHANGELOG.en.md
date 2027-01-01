@@ -6,7 +6,7 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the SabaLang VS Code 
 
 ## [Unreleased]
 
-- Synced `README.md` / `README.en.md` to reflect published extension `0.3.4` and latest published core `v0.39.2` (including the one-line installer example).
+- Synced `README.md` / `README.en.md` to reflect published extension `0.3.4` and latest published core `v0.39.4` (including the one-line installer example).
 - Updated `docs/release-draft.md` / `docs/release-draft.en.md` current release to `v0.3.4` and aligned doc assertions in `test/extension.test.js` (docs/test sync only; no extension version bump from `0.3.4`).
 
 ## [0.3.4] - 2027-01-01
