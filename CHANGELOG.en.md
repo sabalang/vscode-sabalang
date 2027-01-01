@@ -6,6 +6,13 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the SabaLang VS Code 
 
 ## [Unreleased]
 
+## [0.3.4] - 2027-01-01
+
+- Added a check in `test/extension.test.js` verifying that both `CHANGELOG.md` and `CHANGELOG.en.md` contain a non-empty section matching the current `package.json` version (using the same heading rule as `release.yml`).
+- Fixed the `v0.3.3` Release workflow failure caused by the missing `0.3.3` changelog section by adding both `0.3.3` and `0.3.4` sections and bumping the patch version to `0.3.4` without rewriting the `v0.3.3` tag.
+
+## [0.3.3] - 2027-01-01
+
 - Synced TextMate highlighting with SabaLang core `v0.38.0` (220 built-ins, `silent`, store keywords, Components V2 `layout`, IR v5 bot settings) and added snippets (`command_group`, `send-silent`, `layout`, `embed`, `reminder`).
 - Fixed the `schedule` snippet to match SabaLang core syntax (`daily at ... timezone ...` inside the `{}` block).
 - Improved `src/extension.js` (LSP severity mapping 1–4, JSON parse guard, duplicate-start guard, pending rejection on spawn error, untitled-file check guard, and gating document notifications/requests until LSP initialization completes).

@@ -13,7 +13,7 @@ const root = path.join(__dirname, "..");
 const pkg = JSON.parse(
   fs.readFileSync(path.join(root, "package.json"), "utf8"));
 assert.strictEqual(pkg.name, "sabalang");
-assert.strictEqual(pkg.version, "0.3.3");
+assert.strictEqual(pkg.version, "0.3.4");
 assert.strictEqual(pkg.homepage, "https://sabalang.vercel.app");
 assert.strictEqual(
   pkg.repository.url, "https://github.com/sabalang/vscode-sabalang.git");
@@ -50,7 +50,28 @@ for (const readme of [japaneseReadme, englishReadme]) {
 for (const draft of ["release-draft.md", "release-draft.en.md"]) {
   const content = fs.readFileSync(path.join(root, "docs", draft), "utf8");
   assert.ok(content.includes("v0.3.2"), `${draft} must retain the released version`);
-  assert.ok(content.includes("v0.3.3"), `${draft} must identify the next candidate`);
+  assert.ok(
+    content.includes(`v${pkg.version}`),
+    `${draft} must identify the next candidate`);
+}
+// 💡 Releaseワークフローと同じ規則で現行版のCHANGELOG節を検査する
+const escapedVersion = pkg.version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const sectionHeading = new RegExp(
+  `^## \\[?v?${escapedVersion}\\]?\\b.*$`, "m");
+for (const changelogName of ["CHANGELOG.md", "CHANGELOG.en.md"]) {
+  const content = fs.readFileSync(path.join(root, changelogName), "utf8");
+  const match = sectionHeading.exec(content);
+  assert.ok(
+    match,
+    `${changelogName} に v${pkg.version} の節がありません`);
+  const afterHeading = content.slice(match.index + match[0].length);
+  const nextHeading = /^## /m.exec(afterHeading);
+  const body = (
+    nextHeading ? afterHeading.slice(0, nextHeading.index) : afterHeading
+  ).trim();
+  assert.ok(
+    body.length > 0,
+    `${changelogName} の v${pkg.version} の節が空です`);
 }
 // 💡 language-configuration.json と .vscode 設定がJSONとして読めること
 const langConfig = JSON.parse(fs.readFileSync(

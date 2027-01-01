@@ -8,6 +8,18 @@ Keep a Changelog、版はSemantic Versioningに従います。
 
 ## [Unreleased]
 
+## [0.3.4] - 2027-01-01
+
+### 追加
+
+- `test/extension.test.js` に、現行 `package.json` のバージョンに対応する節が `CHANGELOG.md`（および `CHANGELOG.en.md`）に存在し空でないことを確認する検査を追加した（`release.yml` と同じ見出し判定で再発防止）
+
+### 修正
+
+- `v0.3.3` タグ作成時のReleaseワークフロー失敗（`CHANGELOG.md` に `v0.3.3` の節がなくリリースノート生成で停止）に対し、既存 `v0.3.3` タグを書き換えずに `0.3.3`・`0.3.4` の両節を追記してパッチ版を `0.3.4` へ上げた
+
+## [0.3.3] - 2027-01-01
+
 ### 追加
 
 - SabaLang本体 `v0.38.0` の組み込み関数220件・`silent`・`global_store` / `guild_store` / `member_store`・Components V2（`layout` 等）・IR v5設定語のシンタックスハイライトを追随させた
